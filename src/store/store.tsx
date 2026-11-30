@@ -76,6 +76,7 @@ type Store = {
   toggleWish: (pid: string) => void;
   wished: (pid: string) => boolean;
   saveAddress: (a: SavedAddress) => void;
+  setMyZone: (zone: string) => void;
   /* admin: orders */
   orderById: (id: string) => Order | undefined;
   setOrderStatus: (id: string, status: OrderStatus, courier?: string) => void;
@@ -375,6 +376,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           if (i >= 0) d.addresses[i] = a;
           else d.addresses.push(a);
         }),
+
+      setMyZone: (zone) => mut((d) => void (d.customers.find((c) => c.id === d.meId)!.zone = zone)),
 
       orderById: (id) => s.orders?.find((o) => o.id.toUpperCase() === id.trim().toUpperCase()),
       setOrderStatus: (id, status, courier) =>
