@@ -1,7 +1,7 @@
 import type { L } from '@/config/brand';
-import type { Category, CatId, Product } from '@/data/catalog';
+import type { Category, CatId, Product, Tag, Variant } from '@/data/catalog';
 
-export type { Category, CatId, Product };
+export type { Category, CatId, Product, Tag, Variant };
 
 export type OrderStatus = 'new' | 'preparing' | 'out' | 'delivered' | 'cancelled';
 export const PIPELINE: Exclude<OrderStatus, 'cancelled'>[] = ['new', 'preparing', 'out', 'delivered'];
