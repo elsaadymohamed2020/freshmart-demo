@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==================== Nile Harvest tokens ====================
+   Warm ivory grounds, warm-white cards, slate-green ink. Forest green is the brand,
+   mint the soft secondary, amber only ever marks a promotion. Four status tones
+   (info / ok / alert + neutral) are shared by store and admin. Values are RGB triplets. */
+@layer base {
+  :root {
+    --canvas: 247 243 234;
+    --inset: 239 233 220;
+    --surface: 255 253 248;
+    --raised: 242 237 226;
+    --line: 230 222 206;
+    --line-strong: 206 196 175;
+    --ink: 24 35 29;
+    --muted: 72 84 77;
+    --subtle: 100 110 103;
+    --brand: 23 59 42;
+    --brand-deep: 14 40 28;
+    --on-brand: 255 253 248;
+    --mint: 223 240 228;
+    --mint-strong: 164 214 178;
+    --mint-ink: 30 86 54;
+    --promo: 226 150 34;
+    --promo-soft: 252 238 210;
+    --promo-ink: 133 78 6;
+    --info: 44 96 160;
+    --info-soft: 226 236 248;
+    --ok: 36 120 72;
+    --ok-soft: 222 241 228;
+    --alert: 178 58 42;
+    --alert-soft: 249 228 222;
+    color-scheme: light;
+  }
+
+  * { border-color: rgb(var(--line)); }
+  html { -webkit-tap-highlight-color: transparent; background: rgb(var(--canvas)); }
+  body {
+    background: rgb(var(--canvas));
+    color: rgb(var(--ink));
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :root[lang='ar'] body { line-height: 1.75; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, input, select, textarea { font-family: inherit; }
+  input::placeholder, textarea::placeholder { color: rgb(var(--subtle) / 0.8); }
+  :focus-visible { outline: 2px solid rgb(var(--brand)); outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: rgb(var(--mint-strong)); color: rgb(var(--ink)); }
+  img { -webkit-user-drag: none; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Bidi: numbers, times, ranges and codes keep left-to-right order inside Arabic text. */
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+  /* Display type: tight tracking in English only (tracking breaks Arabic letter joining). */
+  .font-display { font-weight: 650; }
+  :root[lang='en'] .font-display { letter-spacing: -0.025em; }
+  :root[lang='ar'] .font-display { font-weight: 600; letter-spacing: 0; }
+  :root[lang='en'] .tracked { letter-spacing: 0.14em; text-transform: uppercase; }
+  :root[lang='en'] .tight { letter-spacing: -0.015em; }
+
+  /* Small section label */
+  .kicker { @apply inline-flex items-center gap-2 text-caption font-semibold text-mint-ink; }
+  :root[lang='en'] .kicker { letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.6875rem; }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[background-color,color,box-shadow,transform,opacity] duration-200 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-brand { @apply btn bg-brand text-brand-ink hover:bg-brand-deep; box-shadow: 0 10px 24px -14px rgb(var(--brand) / 0.7); }
+  .btn-ink { @apply btn bg-ink text-surface hover:bg-brand-deep; }
+  .btn-soft { @apply btn bg-mint text-mint-ink hover:bg-mint-strong/60; }
+  .btn-line { @apply btn border border-line-strong bg-surface text-ink hover:border-ink; }
+  .btn-ghost { @apply btn text-muted hover:bg-raised hover:text-ink; }
+  .btn-promo { @apply btn bg-promo text-ink hover:brightness-105; }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink;
+  }
+
+  /* Form fields */
+  .field {
+    @apply h-12 w-full rounded-xl border border-line bg-surface px-4 text-body text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-subtle/70 focus:border-brand focus:shadow-[0_0_0_3px_rgb(var(--mint-strong)/0.55)];
+  }
+  textarea.field { @apply h-auto py-3; }
+  select.field { @apply appearance-none bg-no-repeat pe-10; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2348544D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-position: right 0.9rem center; }
+  :root[dir='rtl'] select.field { background-position: left 0.9rem center; }
+  .label { @apply mb-1.5 block text-small font-medium text-muted; }
+
+  .card { @apply rounded-2xl border border-line bg-surface; }
+
+  /* Product photo frame: fixed ratio, never shifts layout. overflow: clip keeps
+     scaled images from turning the card into a slow-scroll region. */
+  .tile { position: relative; overflow: clip; background: rgb(var(--inset)); isolation: isolate; }
+  .tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .slim-scroll { scrollbar-width: thin; scrollbar-color: rgb(var(--line-strong)) transparent; }
+  .slim-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+  .slim-scroll::-webkit-scrollbar-thumb { background: rgb(var(--line-strong)); border-radius: 999px; }
+
+  .skeleton { @apply animate-pulse rounded-xl bg-raised; }
+
+  /* Hairline dashed divider for receipts */
+  .dash { background-image: linear-gradient(to right, rgb(var(--line-strong)) 50%, transparent 0); background-size: 8px 1px; background-repeat: repeat-x; height: 1px; }
+}
+
+/* Mirrors directional icons (arrows, chevrons) in RTL. */
+:root[dir='rtl'] .flip-rtl { transform: scaleX(-1); }
+
+/* Live dot used on tracking and in the admin; a single soft ring, paused under reduced motion. */
+.live-dot { position: relative; display: inline-flex; width: 8px; height: 8px; border-radius: 999px; background: currentColor; }
+.live-dot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: currentColor; animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes live-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+
+/* Courier marker drifting along the route on the tracking map */
+@keyframes route-dash { to { stroke-dashoffset: -24; } }
+.route-flow { stroke-dasharray: 2 10; animation: route-dash 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot::after, .route-flow { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}
