@@ -18,7 +18,7 @@ export type DayStat = {
   byHour: number[];
 };
 
-const HOUR_W = [0, 0, 0, 0, 0, 0, 0.2, 0.6, 1.6, 3.2, 4.6, 5.4, 5.0, 4.2, 3.6, 3.4, 3.8, 4.9, 5.8, 6.2, 5.1, 3.6, 2.0, 0.8];
+export const HOUR_W = [0, 0, 0, 0, 0, 0, 0.2, 0.6, 1.6, 3.2, 4.6, 5.4, 5.0, 4.2, 3.6, 3.4, 3.8, 4.9, 5.8, 6.2, 5.1, 3.6, 2.0, 0.8];
 const HOUR_SUM = HOUR_W.reduce((a, b) => a + b, 0);
 export const CAT_SHARE: Record<CatId, number> = { fruits: 0.16, vegetables: 0.2, dairy: 0.14, bakery: 0.07, meat: 0.21, pantry: 0.12, dates: 0.05, drinks: 0.05 };
 const ZONE_W: Record<string, number> = { 'new-cairo': 0.24, maadi: 0.14, zayed: 0.12, october: 0.08, heliopolis: 0.13, 'nasr-city': 0.13, zamalek: 0.07, mohandessin: 0.09 };
@@ -43,7 +43,7 @@ function dayStat(t: number, daysAgo: number): DayStat {
   const r = rng(`day-${iso}`);
   const trend = 1 + (90 - daysAgo) * 0.0032;
   const orders = Math.round(58 * WEEKDAY[new Date(t).getDay()] * trend * (0.9 + r() * 0.2));
-  const avg = 445 + r() * 70;
+  const avg = 640 + r() * 90;
   const revenue = Math.round(orders * avg);
   const byCat = {} as Record<CatId, number>;
   let left = revenue;

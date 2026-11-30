@@ -105,7 +105,7 @@ export default function OrderSheet({ id, onClose }: { id: string | null; onClose
                     <Icon size={15} />
                   </span>
                   <span className={cn('mt-1.5 text-caption font-semibold leading-tight', done ? 'text-ink' : 'text-subtle')}>{text(s)}</span>
-                  <span className="num text-micro text-subtle">{at ? <bdi className="ltr">{clock(at)}</bdi> : '—'}</span>
+                  <span className="num text-micro text-subtle">{at ? <bdi>{clock(at)}</bdi> : '—'}</span>
                 </li>
               );
             })}
@@ -132,11 +132,11 @@ export default function OrderSheet({ id, onClose }: { id: string | null; onClose
               <span className="text-subtle">{tx('الميعاد', 'Slot')}:</span>
               {o.slot === 'express' ? (
                 <b className="font-semibold text-ink">
-                  {tx('سريع', 'Express')} · <bdi className="ltr num">{(() => { const [a, b] = etaWindow(o, zone, store.s.slots); return `${clock(a)} – ${clock(b)}`; })()}</bdi>
+                  {tx('سريع', 'Express')} · <bdi className="num">{(() => { const [a, b] = etaWindow(o, zone, store.s.slots); return `${clock(a)} – ${clock(b)}`; })()}</bdi>
                 </b>
               ) : (
                 <b className="font-semibold text-ink">
-                  {dayLabel(new Date(`${o.day}T12:00:00`).getTime())} <bdi className="ltr num">{slot ? slotLabel(slot, lang) : ''}</bdi>
+                  {dayLabel(new Date(`${o.day}T12:00:00`).getTime())} <bdi className="num">{slot ? slotLabel(slot, lang) : ''}</bdi>
                 </b>
               )}
             </div>
@@ -231,7 +231,7 @@ export default function OrderSheet({ id, onClose }: { id: string | null; onClose
             </span>
           </section>
           <p className="text-caption text-subtle">
-            {tx('اتعمل', 'Placed')} {dayLabel(o.createdAt)} <bdi className="ltr num">{clock(o.createdAt)}</bdi> · {o.user ? tx('من المتجر (المتصفح ده)', 'From the store (this browser)') : tx('من المتجر', 'From the store')}
+            {tx('اتعمل', 'Placed')} {dayLabel(o.createdAt)} <bdi className="num">{clock(o.createdAt)}</bdi> · {o.user ? tx('من المتجر (المتصفح ده)', 'From the store (this browser)') : tx('من المتجر', 'From the store')}
           </p>
         </div>
       )}

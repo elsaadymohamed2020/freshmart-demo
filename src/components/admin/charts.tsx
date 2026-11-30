@@ -12,11 +12,12 @@ const niceMax = (v: number) => {
   if (v <= 0) return 1;
   const p = 10 ** Math.floor(Math.log10(v));
   const n = v / p;
-  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  const step = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find((x) => n <= x) ?? 10;
+  return step * p;
 };
 const short = (v: number) => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(v >= 1e4 ? 0 : 1)}k` : String(Math.round(v)));
 
-export type BarDatum = { key: string; label: string; value: number; tip?: ReactNode; emphasis?: boolean; partial?: boolean };
+export type BarDatum = { key: string; label: string; axis?: string; value: number; tip?: ReactNode; emphasis?: boolean; partial?: boolean };
 
 /** Vertical bars over time. Today's (partial) bar is drawn hollow so it never reads as a dip. */
 export function Bars({ data, height = 220, format, className }: { data: BarDatum[]; height?: number; format: (v: number) => string; className?: string }) {
@@ -69,8 +70,8 @@ export function Bars({ data, height = 220, format, className }: { data: BarDatum
       </div>
       <div className="mt-2 flex gap-[2px] ps-12">
         {data.map((d, i) => (
-          <span key={d.key} className="num flex-1 truncate text-center text-micro text-subtle">
-            {i % every === 0 || i === data.length - 1 ? d.label : ''}
+          <span key={d.key} className="num flex-1 whitespace-nowrap text-center text-micro text-subtle">
+            {i % every === 0 || i === data.length - 1 ? d.axis ?? d.label : ''}
           </span>
         ))}
       </div>
@@ -109,7 +110,7 @@ export function Spark({ values, className }: { values: number[]; className?: str
   const pts = values.map((v, i) => [(i / Math.max(values.length - 1, 1)) * w, h - ((v - min) / (max - min || 1)) * (h - 6) - 3]);
   const d = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={cn('h-8 w-24 text-brand', className)} aria-hidden>
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className={cn('h-8 w-16 shrink-0 text-brand 2xl:w-24', className)} aria-hidden>
       <path d={`${d} L${w},${h} L0,${h} Z`} className="fill-current opacity-[0.08]" />
       <path d={d} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
     </svg>

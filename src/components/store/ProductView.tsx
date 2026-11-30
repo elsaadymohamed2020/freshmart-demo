@@ -161,7 +161,7 @@ export default function ProductView({ id }: { id: string }) {
 
             <p className={cn('mt-6 flex items-center gap-2 text-small font-medium', avail.tone)}>
               <span className={cn('h-2 w-2 rounded-full', avail.dot)} /> {avail.t}
-              {inCart > 0 && <span className="text-subtle">· {tx(`في السلة ${inCart}`, `${inCart} in your basket`)}</span>}
+              {inCart > 0 && <span className="text-subtle">· {tx(`عندك ${inCart} في السلة`, `${inCart} in your basket`)}</span>}
             </p>
 
             <div className="mt-4 hidden items-center gap-3 lg:flex">
@@ -182,7 +182,7 @@ export default function ProductView({ id }: { id: string }) {
                 <p className="text-small leading-snug text-muted">
                   {tx('اطلب دلوقتي يوصلك', 'Order now for delivery')}{' '}
                   <b className="font-semibold text-ink">
-                    {dayLabel(new Date(`${next.day}T12:00:00`).getTime())} <bdi className="ltr num">{slotLabel(next.slot, lang)}</bdi>
+                    {dayLabel(new Date(`${next.day}T12:00:00`).getTime())} <bdi className="num">{slotLabel(next.slot, lang)}</bdi>
                   </b>
                   <span className="block text-caption">{tx('التوصيل مجاني للطلبات فوق 600 ج.م', 'Free delivery on orders over EGP 600')}</span>
                 </p>

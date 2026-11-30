@@ -105,6 +105,7 @@ type Store = {
   upsertSupplier: (x: Supplier) => void;
   createPO: (po: Omit<PurchaseOrder, 'id' | 'createdAt'>) => string;
   setPOStatus: (id: string, status: POStatus) => void;
+  updatePO: (id: string, patch: Partial<PurchaseOrder>) => void;
   /* admin: staff */
   updateRole: (id: string, patch: Partial<Role>) => void;
   upsertStaff: (x: Staff) => void;
@@ -476,6 +477,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           }
           po.status = status;
         }),
+
+      updatePO: (id, patch) => mut((d) => void Object.assign(d.pos.find((x) => x.id === id)!, patch)),
 
       updateRole: (id, patch) => mut((d) => void Object.assign(d.roles.find((r) => r.id === id)!, patch)),
       upsertStaff: (x) =>

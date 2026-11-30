@@ -1,8 +1,9 @@
 import { CATEGORIES, SEED_PRODUCTS } from '@/data/catalog';
 import { DAY, isoDay, rng, startOfDay } from '@/lib/utils';
+import { cumShare, history } from '@/lib/history';
 import type { Coupon, Customer, FlashSale, Order, OrderStatus, PayMethod, PurchaseOrder, Role, SavedAddress, Slot, Staff, State, Supplier, Zone, Module, Access } from './types';
 
-export const STATE_VERSION = 3;
+export const STATE_VERSION = 5;
 
 /* ==================== Seed ====================
    A believable Tuesday in a Cairo grocery: orders in every stage of the pipeline, a few
@@ -153,7 +154,7 @@ function makeOrder(
   courierIds: string[],
 ): Order {
   const products = SEED_PRODUCTS;
-  const lines = 3 + Math.floor(r() * 5);
+  const lines = 4 + Math.floor(r() * 4);
   const picked = new Set<number>();
   const items = [] as Order['items'];
   while (items.length < lines) {
@@ -228,13 +229,28 @@ export function seedState(now = Date.now()): State {
     const t = startOfDay(now) - DAY + (9 + i * 1.3) * 3600000;
     orders.push(makeOrder(r, no++, others[(i * 5) % others.length], t, i === 4 ? 'cancelled' : 'delivered', now, slotLoad, couriers));
   }
-  // Today: spread over the last ~9 hours, newest first in the pipeline
-  const todayCount = 21;
-  const span = 9 * 3600000;
-  const stamps = Array.from({ length: todayCount }, (_, i) => now - span + (span - 6 * 60000) * (i / (todayCount - 1)) - Math.floor(r() * 9) * 60000);
+  // Today: as many orders as a typical day has by this hour, placed along the hourly curve
+  const sod = startOfDay(now);
+  const minute = Math.round((now - sod) / 60000);
+  const yesterday = history(1, now)[0];
+  const todayCount = Math.max(12, Math.round(yesterday.orders * cumShare(minute) * 1.08));
+  const stamps: number[] = [];
+  for (let i = 0; i < todayCount; i++) {
+    // inverse-CDF sampling over the hours that have passed
+    const target = ((i + 0.5) / todayCount) * cumShare(minute);
+    let lo = 0;
+    let hi = Math.max(minute, 1);
+    for (let k = 0; k < 18; k++) {
+      const mid = (lo + hi) / 2;
+      if (cumShare(mid) < target) lo = mid;
+      else hi = mid;
+    }
+    stamps.push(Math.min(now - (todayCount - i) * 60000, sod + lo * 60000));
+  }
+  if (cumShare(minute) < 0.05) stamps.forEach((_, i) => (stamps[i] = now - (todayCount - i) * 7 * 60000));
   stamps.forEach((t, i) => {
     const fromEnd = todayCount - 1 - i;
-    const status: OrderStatus = fromEnd < 3 ? 'new' : fromEnd < 6 ? 'preparing' : fromEnd < 9 ? 'out' : fromEnd === 13 ? 'cancelled' : 'delivered';
+    const status: OrderStatus = fromEnd < 3 ? 'new' : fromEnd < 6 ? 'preparing' : fromEnd < 9 ? 'out' : fromEnd === 13 || fromEnd === 29 ? 'cancelled' : 'delivered';
     orders.push(makeOrder(r, no++, others[(i * 7 + 3) % others.length], t, status, now, slotLoad, couriers));
   });
 

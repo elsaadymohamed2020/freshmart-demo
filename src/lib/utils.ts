@@ -1,5 +1,16 @@
 import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { extendTailwindMerge } from 'tailwind-merge';
+
+/* Teach tailwind-merge the custom type scale and shadows, so `text-caption` is a size
+   (not a colour) and survives next to `text-ink`. */
+const twMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      'font-size': [{ text: ['micro', 'caption', 'small', 'body', 'lead'] }],
+      shadow: [{ shadow: ['card', 'lift', 'float', 'ring'] }],
+    },
+  },
+});
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));

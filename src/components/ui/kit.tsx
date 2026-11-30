@@ -266,4 +266,4 @@ export function Empty({ icon, title, sub, action, className }: { icon: ReactNode
 }
 
 /** Wraps a short LTR token (code, number, percentage) so it never reorders inside Arabic. */
-export const Iso = ({ children, className }: { children: ReactNode; className?: string }) => <bdi className={cn('ltr', className)}>{children}</bdi>;
+export const Iso = ({ children, className }: { children: ReactNode; className?: string }) => <bdi className={cn('ltr whitespace-nowrap', className)}>{children}</bdi>;

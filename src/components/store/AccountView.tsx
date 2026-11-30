@@ -26,7 +26,7 @@ function OrderRow({ o }: { o: Order }) {
   const idx = flow.indexOf(o.status);
   const count = o.items.reduce((a, i) => a + i.qty, 0);
   return (
-    <li className={cn('card p-4 sm:p-5', active && 'border-brand/40 shadow-card')}>
+    <li className={cn('card min-w-0 p-4 sm:p-5', active && 'border-brand/40 shadow-card')}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ function OrderRow({ o }: { o: Order }) {
             <Badge tone={TONE[o.status]} dot={active}>{text(o.status)}</Badge>
           </div>
           <p className="mt-1 text-caption text-subtle">
-            {dayLabel(o.createdAt)} · <bdi className="ltr num">{clock(o.createdAt)}</bdi> · <bdi className="num">{count}</bdi> {tx('منتج', 'items')}
+            {dayLabel(o.createdAt)} · <bdi className="num">{clock(o.createdAt)}</bdi> · <bdi className="num">{count}</bdi> {tx('منتج', 'items')}
           </p>
         </div>
         <b className="num text-body font-bold text-ink">{money(o.total)}</b>
@@ -46,9 +46,9 @@ function OrderRow({ o }: { o: Order }) {
           ))}
         </div>
       )}
-      <div className="mt-4 flex items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex -space-x-2 rtl:space-x-reverse">
-          {o.items.slice(0, 5).map((it) => {
+          {o.items.slice(0, 4).map((it) => {
             const p = store.productById(it.pid);
             return (
               <span key={`${it.pid}|${it.vid}`} className="tile h-10 w-10 rounded-full ring-2 ring-surface">
@@ -56,7 +56,7 @@ function OrderRow({ o }: { o: Order }) {
               </span>
             );
           })}
-          {o.items.length > 5 && <span className="num flex h-10 w-10 items-center justify-center rounded-full bg-raised text-caption font-semibold text-muted ring-2 ring-surface">+{o.items.length - 5}</span>}
+          {o.items.length > 4 && <span className="num flex h-10 w-10 items-center justify-center rounded-full bg-raised text-caption font-semibold text-muted ring-2 ring-surface">+{o.items.length - 4}</span>}
         </div>
         <div className="flex gap-2">
           {o.status === 'delivered' && (
@@ -108,13 +108,13 @@ export default function AccountView() {
             <bdi className="ltr num">{me.phone}</bdi> · {zone ? nm(zone.name) : ''} · {tx('معانا من', 'Member since')} {new Date(me.joinedAt).toLocaleDateString(locale, { month: 'long', year: 'numeric' })}
           </p>
         </div>
-        <dl className="grid w-full grid-cols-3 divide-x divide-white/15 rounded-2xl bg-white/10 py-3 text-center sm:w-auto rtl:divide-x-reverse">
+        <dl className="grid w-full grid-cols-3 divide-x divide-white/15 rounded-2xl bg-white/10 py-3 text-center sm:w-auto rtl:divide-x-reverse [&>div]:min-w-0 [&>div]:px-2 sm:[&>div]:px-5">
           {[
             { k: tx('طلب', 'Orders'), v: String(stats.orders) },
             { k: tx('وفّرت', 'Saved'), v: money(saved) },
             { k: tx('في المفضلة', 'Saved items'), v: String(wish.length) },
           ].map((x) => (
-            <div key={x.k} className="px-5">
+            <div key={x.k}>
               <dd className="num font-display text-[1.15rem]">{x.v}</dd>
               <dt className="text-micro opacity-75">{x.k}</dt>
             </div>
@@ -148,7 +148,7 @@ export default function AccountView() {
               {past.length > 0 && (
                 <section>
                   <h2 className="mb-3 text-small font-semibold text-ink">{tx('طلبات قديمة', 'Past orders')}</h2>
-                  <ul className="grid gap-3 md:grid-cols-2">{past.map((o) => <OrderRow key={o.id} o={o} />)}</ul>
+                  <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">{past.map((o) => <OrderRow key={o.id} o={o} />)}</ul>
                 </section>
               )}
             </div>

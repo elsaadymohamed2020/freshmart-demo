@@ -297,9 +297,9 @@ export default function CheckoutView() {
                       on ? 'border-brand bg-mint/40 shadow-[0_0_0_1px_rgb(var(--brand))]' : disabled ? 'border-line bg-raised/60' : 'border-line hover:border-ink',
                     )}
                   >
-                    <b className={cn('ltr num block text-small font-semibold', disabled ? 'text-subtle' : 'text-ink')}>{slotLabel(s, lang)}</b>
+                    <b className={cn('num block text-small font-semibold', disabled ? 'text-subtle' : 'text-ink')}>{slotLabel(s, lang)}</b>
                     <span className={cn('mt-0.5 block text-caption', st.state === 'full' ? 'text-alert' : st.left <= 3 && st.state === 'open' ? 'text-alert' : 'text-subtle')}>
-                      {st.state === 'passed' ? tx('الوقت عدّى', 'Closed') : st.state === 'full' ? tx('كامل العدد', 'Full') : st.left <= 3 ? tx(`فاضل ${st.left} أماكن`, `${st.left} spots left`) : tx('متاح', 'Available')}
+                      {st.state === 'passed' ? tx('الوقت عدّى', 'Closed') : st.state === 'full' ? tx('كامل العدد', 'Full') : st.left <= 3 ? tx(st.left === 1 ? 'فاضل مكان واحد' : st.left === 2 ? 'فاضل مكانين' : `فاضل ${st.left} أماكن`, st.left === 1 ? '1 spot left' : `${st.left} spots left`) : tx('متاح', 'Available')}
                     </span>
                   </button>
                 );
@@ -450,7 +450,7 @@ export default function CheckoutView() {
                       const s = store.slotById(slot);
                       return s ? `${tx('يوصلك', 'Arrives')} ${dayLabel(new Date(`${day}T12:00:00`).getTime())} ` : '';
                     })()}
-                {!express && store.slotById(slot) && <bdi className="ltr num">{slotLabel(store.slotById(slot)!, lang)}</bdi>}
+                {!express && store.slotById(slot) && <bdi className="num">{slotLabel(store.slotById(slot)!, lang)}</bdi>}
               </p>
             )}
           </div>

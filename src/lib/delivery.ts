@@ -14,11 +14,13 @@ const h12 = (m: number) => {
 };
 const suffix = (m: number, lang: Lang) => (Math.floor(m / 60) % 24 < 12 ? (lang === 'ar' ? 'ص' : 'am') : lang === 'ar' ? 'م' : 'pm');
 
-/** "5–7 م" · "11 ص–1 م" · "5–7 pm" */
+/** "5–7 م" · "11 ص – 1 م" · "5–7 pm". Arabic keeps the digits in an LTR isolate so the
+    am/pm word stays after the numbers in reading order. */
 export function slotLabel(s: Pick<Slot, 'start' | 'end'>, lang: Lang) {
   const a = suffix(s.start, lang);
   const b = suffix(s.end, lang);
-  return a === b ? `${h12(s.start)}–${h12(s.end)} ${b}` : `${h12(s.start)} ${a}–${h12(s.end)} ${b}`;
+  const iso = (x: string) => (lang === 'ar' ? `⁦${x}⁩` : x);
+  return a === b ? `${iso(`${h12(s.start)}–${h12(s.end)}`)} ${b}` : `${iso(h12(s.start))} ${a} – ${iso(h12(s.end))} ${b}`;
 }
 
 export type SlotState = 'open' | 'full' | 'passed' | 'off';

@@ -79,7 +79,7 @@ export function Kpi({ label, value, delta, foot, children }: { label: string; va
     <div className="rounded-2xl border border-line bg-surface p-5">
       <div className="text-small font-medium text-muted">{label}</div>
       <div className="mt-2 flex items-end justify-between gap-3">
-        <div className="num font-display text-[1.75rem] leading-none text-ink">{value}</div>
+        <div className="num whitespace-nowrap font-display text-[1.6rem] leading-none text-ink">{value}</div>
         {children}
       </div>
       {(delta != null || foot) && (

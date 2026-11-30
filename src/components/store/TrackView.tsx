@@ -108,7 +108,7 @@ function Steps({ o }: { o: Order }) {
                 <Icon size={17} />
               </motion.span>
               <span className={cn('mt-2 text-caption font-semibold leading-tight', done ? 'text-ink' : 'text-subtle')}>{text(s)}</span>
-              <span className="num mt-0.5 text-micro text-subtle">{at ? <bdi className="ltr">{clock(at)}</bdi> : '—'}</span>
+              <span className="num mt-0.5 text-micro text-subtle">{at ? <bdi>{clock(at)}</bdi> : '—'}</span>
             </div>
           </li>
         );
@@ -198,7 +198,7 @@ export default function TrackView({ id }: { id: string }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <span className="kicker">
-            {tx('طلب', 'Order')} <Iso>{o.id}</Iso> · <bdi className="ltr num">{clock(o.createdAt)}</bdi>
+            {tx('طلب', 'Order')} <Iso>{o.id}</Iso> · <bdi className="num">{clock(o.createdAt)}</bdi>
           </span>
           <h1 className={cn('mt-1.5 font-display text-[clamp(1.6rem,3.2vw,2.3rem)] leading-tight', o.status === 'cancelled' ? 'text-alert' : 'text-ink')}>{headline}</h1>
           {o.status !== 'cancelled' && o.status !== 'delivered' && (
@@ -206,10 +206,10 @@ export default function TrackView({ id }: { id: string }) {
               {tx('الميعاد المتوقع', 'Expected')}{' '}
               <b className="font-semibold text-ink">
                 {o.slot === 'express' ? (
-                  <bdi className="ltr num">{`${clock(from)} – ${clock(to)}`}</bdi>
+                  <bdi className="num">{`${clock(from)} – ${clock(to)}`}</bdi>
                 ) : (
                   <>
-                    {dayLabel(from)} <bdi className="ltr num">{slot ? slotLabel(slot, lang) : ''}</bdi>
+                    {dayLabel(from)} <bdi className="num">{slot ? slotLabel(slot, lang) : ''}</bdi>
                   </>
                 )}
               </b>

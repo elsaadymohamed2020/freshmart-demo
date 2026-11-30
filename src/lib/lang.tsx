@@ -86,7 +86,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
       const h = d.getHours();
       const m = String(d.getMinutes()).padStart(2, '0');
       const h12 = h % 12 === 0 ? 12 : h % 12;
-      return lang === 'ar' ? `${h12}:${m} ${h < 12 ? 'ص' : 'م'}` : `${h12}:${m} ${h < 12 ? 'am' : 'pm'}`;
+      return lang === 'ar' ? `⁦${h12}:${m}⁩ ${h < 12 ? 'ص' : 'م'}` : `${h12}:${m} ${h < 12 ? 'am' : 'pm'}`;
     },
     [lang],
   );

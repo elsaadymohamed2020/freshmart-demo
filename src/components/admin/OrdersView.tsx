@@ -152,11 +152,11 @@ export default function OrdersView() {
       </div>
 
       {view === 'board' ? (
-        <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
+        <div className="slim-scroll -mx-4 grid snap-x grid-cols-[repeat(4,minmax(270px,1fr))] gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0">
           {cols.map((s) => {
             const items = byStatus(s);
             return (
-              <section key={s} className="w-[82vw] max-w-[340px] shrink-0 snap-start rounded-3xl bg-raised/70 p-3 lg:w-auto lg:max-w-none">
+              <section key={s} className="min-w-0 snap-start rounded-3xl bg-raised/70 p-3">
                 <header className="mb-3 flex items-center justify-between px-2 pt-1">
                   <span className="flex items-center gap-2 text-small font-semibold text-ink">
                     <span className={cn('h-2 w-2 rounded-full', ORDER_TONE[s] === 'ok' ? 'bg-ok' : 'bg-info', s === 'new' && 'bg-info')} />
@@ -197,7 +197,7 @@ export default function OrdersView() {
                   <tr key={o.id} onClick={() => setOpen(o.id)} className="cursor-pointer transition-colors hover:bg-canvas">
                     <td className={td}>
                       <b className="block font-semibold"><Iso>{o.id}</Iso></b>
-                      <span className="text-caption text-subtle">{dayLabel(o.createdAt)} <bdi className="ltr num">{clock(o.createdAt)}</bdi></span>
+                      <span className="text-caption text-subtle">{dayLabel(o.createdAt)} <bdi className="num">{clock(o.createdAt)}</bdi></span>
                     </td>
                     <td className={td}>{name(o)}</td>
                     <td className={td}>
@@ -228,7 +228,7 @@ export default function OrdersView() {
                     <b className="num shrink-0 font-semibold text-ink">{money(o.total)}</b>
                   </div>
                   <p className="mt-0.5 text-caption text-subtle">
-                    <bdi className="ltr num">{clock(o.createdAt)}</bdi> · {pay.method(o.pay.method)} · <SlotText o={o} />
+                    <bdi className="num">{clock(o.createdAt)}</bdi> · {pay.method(o.pay.method)} · <SlotText o={o} />
                   </p>
                 </button>
               </li>

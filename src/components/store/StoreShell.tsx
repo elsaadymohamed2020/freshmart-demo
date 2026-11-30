@@ -38,16 +38,16 @@ function DeliverTo({ compact }: { compact?: boolean }) {
         </span>
         <span className="min-w-0 leading-tight">
           <span className="block text-micro text-subtle">{tx('التوصيل لـ', 'Deliver to')}</span>
-          <span className="flex items-center gap-1 text-small font-semibold text-ink">
-            <span className="truncate">{zone ? nm(zone.name) : '—'}</span>
+          <span className="flex items-center gap-1 whitespace-nowrap text-small font-semibold text-ink">
+            <span>{zone ? nm(zone.name) : '—'}</span>
             <ChevronDown size={14} className="shrink-0 text-subtle transition-transform group-hover:translate-y-px" />
           </span>
         </span>
         {!compact && next && (
-          <span className="ms-3 hidden border-s border-line ps-4 leading-tight xl:block">
+          <span className="ms-3 hidden whitespace-nowrap border-s border-line ps-4 leading-tight 2xl:block">
             <span className="block text-micro text-subtle">{tx('أقرب ميعاد', 'Next slot')}</span>
             <span className="block text-small font-semibold text-ink">
-              {dayLabel(new Date(`${next.day}T12:00:00`).getTime())} <bdi className="ltr num">{slotLabel(next.slot, lang)}</bdi>
+              {dayLabel(new Date(`${next.day}T12:00:00`).getTime())} <bdi className="num">{slotLabel(next.slot, lang)}</bdi>
             </span>
           </span>
         )}
@@ -186,8 +186,11 @@ function TopBar() {
     <div className="bg-brand-deep text-brand-ink">
       <div className="wrap flex h-9 items-center justify-between gap-4 text-caption">
         <p className="truncate opacity-90">
-          {tx('توصيل في نفس اليوم في القاهرة الكبرى', 'Same-day delivery across Greater Cairo')}
-          <span className="mx-2 opacity-40">·</span>
+          <span className="hidden sm:inline">
+            {tx('توصيل في نفس اليوم في القاهرة الكبرى', 'Same-day delivery across Greater Cairo')}
+            <span className="mx-2 opacity-40">·</span>
+          </span>
+          <span className="sm:hidden">{tx('توصيل نفس اليوم', 'Same-day delivery')} · </span>
           {tx('مجاني للطلبات فوق', 'Free over')} <bdi className="num">{money(BRAND.freeDeliveryOver)}</bdi>
         </p>
         <div className="hidden shrink-0 items-center gap-5 sm:flex">

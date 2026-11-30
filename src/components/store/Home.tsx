@@ -52,14 +52,16 @@ export function Shelf({ products, ready }: { products: Product[]; ready: boolean
               </div>
             ))}
       </div>
-      <div className="pointer-events-none absolute -top-[4.2rem] end-0 hidden gap-2 lg:flex">
-        <button type="button" onClick={() => scroll(-1)} aria-label={tx('السابق', 'Previous')} className="icon-btn pointer-events-auto">
-          {dir === 'rtl' ? <ChevronRight size={17} /> : <ChevronLeft size={17} />}
-        </button>
-        <button type="button" onClick={() => scroll(1)} aria-label={tx('التالي', 'Next')} className="icon-btn pointer-events-auto">
-          {dir === 'rtl' ? <ChevronLeft size={17} /> : <ChevronRight size={17} />}
-        </button>
-      </div>
+      {products.length > 6 && (
+        <>
+          <button type="button" onClick={() => scroll(-1)} aria-label={tx('السابق', 'Previous')} className="icon-btn absolute -start-5 top-[calc((100%-6rem)/2)] z-10 hidden h-11 w-11 -translate-y-1/2 shadow-lift lg:flex">
+            {dir === 'rtl' ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+          </button>
+          <button type="button" onClick={() => scroll(1)} aria-label={tx('التالي', 'Next')} className="icon-btn absolute -end-5 top-[calc((100%-6rem)/2)] z-10 hidden h-11 w-11 -translate-y-1/2 shadow-lift lg:flex">
+            {dir === 'rtl' ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
+          </button>
+        </>
+      )}
     </div>
   );
 }
@@ -72,7 +74,7 @@ function Hero() {
   return (
     <section className="wrap pt-4 lg:pt-8">
       <div className="grid items-stretch gap-6 lg:grid-cols-12 lg:gap-10">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="flex flex-col justify-center lg:col-span-5 lg:py-8">
+        <motion.div initial={{ y: 12 }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: EASE }} className="flex flex-col justify-center lg:col-span-5 lg:py-8">
           <span className="kicker">
             <Sprout size={14} /> {tx('سوبر ماركت أونلاين · القاهرة الكبرى', 'Online supermarket · Greater Cairo')}
           </span>
@@ -119,7 +121,7 @@ function Hero() {
           </ul>
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.985 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease: EASE, delay: 0.1 }} className="relative lg:col-span-7">
+        <div className="relative lg:col-span-7">
           <div className="tile aspect-[4/3] rounded-[28px] sm:aspect-[16/11] lg:aspect-auto lg:h-full lg:min-h-[520px] lg:rounded-[36px]">
             <Img src={SCENES.hero} alt={tx('خضار طازة', 'Fresh produce')} eager />
           </div>
@@ -140,7 +142,7 @@ function Hero() {
               <b className="block font-display text-body text-ink">
                 {next ? (
                   <>
-                    {dayLabel(new Date(`${next.day}T12:00:00`).getTime())} <bdi className="ltr num">{slotLabel(next.slot, lang)}</bdi>
+                    {dayLabel(new Date(`${next.day}T12:00:00`).getTime())} <bdi className="num">{slotLabel(next.slot, lang)}</bdi>
                   </>
                 ) : (
                   <span className="skeleton inline-block h-4 w-32 align-middle" />
@@ -148,7 +150,7 @@ function Hero() {
               </b>
             </span>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -156,23 +158,25 @@ function Hero() {
 
 function FlashBand({ f, products }: { f: FlashSale; products: Product[] }) {
   const { tx, nm } = useLang();
+  const list = products.slice(0, 4);
   return (
     <section className="wrap mt-16">
-      <motion.div {...rise} className="overflow-clip rounded-[28px] bg-promo-soft p-5 sm:p-7 lg:p-9">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-promo px-3 py-1 text-caption font-bold text-ink">
-              <Zap size={13} className="fill-current" /> {tx('عرض لوقت محدود', 'Flash sale')} · <bdi className="ltr">-{f.percent}%</bdi>
-            </span>
-            <h2 className="mt-3 font-display text-[clamp(1.5rem,2.8vw,2.2rem)] leading-tight text-ink">{nm(f.title)}</h2>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="text-small font-medium text-promo-ink">{tx('بيخلص بعد', 'Ends in')}</span>
-            <Countdown to={f.endsAt} className="text-body" />
+      <motion.div {...rise} className="grid gap-6 overflow-clip rounded-[28px] bg-promo-soft p-5 sm:p-7 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10 lg:p-9">
+        <div className="flex flex-col">
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-promo px-3 py-1 text-caption font-bold text-ink">
+            <Zap size={13} className="fill-current" /> {tx('عرض لوقت محدود', 'Flash sale')}
+          </span>
+          <h2 className="mt-4 font-display text-[clamp(1.6rem,2.8vw,2.3rem)] leading-tight text-ink">{nm(f.title)}</h2>
+          <p className="mt-2 text-body text-promo-ink">
+            {tx('خصم', 'Save')} <bdi className="num font-bold">{f.percent}%</bdi> {tx('على الأصناف دي لحد ما العرض يخلص.', 'on these until the timer runs out.')}
+          </p>
+          <div className="mt-5 lg:mt-auto">
+            <span className="mb-2 block text-caption font-semibold text-promo-ink">{tx('بيخلص بعد', 'Ends in')}</span>
+            <Countdown to={f.endsAt} className="text-lead" />
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5 lg:gap-5">
-          {products.slice(0, 5).map((p) => (
+        <div className={cn('grid grid-cols-2 gap-4 lg:gap-5', list.length >= 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3')}>
+          {list.map((p) => (
             <ProductCard key={p.id} p={p} />
           ))}
         </div>
