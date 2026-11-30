@@ -352,7 +352,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
               </div>
               <div className="hidden truncate text-body text-muted lg:block">
                 {greet}
-                {store.actor && <>، <b className="font-semibold text-ink">{nm(store.actor.name).split(' ')[0]}</b></>}
+                {store.actor && <>{tx('، ', ', ')}<b className="font-semibold text-ink">{nm(store.actor.name).split(' ')[0]}</b></>}
               </div>
             </div>
             <Notifications />
