@@ -160,7 +160,7 @@ export function FreeDeliveryBar({ toFree }: { toFree: number }) {
         )}
       </p>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface">
-        <motion.div className="h-full origin-[inline-start] rounded-full bg-brand" initial={false} animate={{ width: `${pct}%` }} transition={{ duration: 0.6, ease: EASE }} />
+        <motion.div className="h-full rounded-full bg-brand" initial={false} animate={{ width: `${pct}%` }} transition={{ duration: 0.6, ease: EASE }} />
       </div>
     </div>
   );

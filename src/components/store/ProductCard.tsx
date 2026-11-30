@@ -43,7 +43,7 @@ export default function ProductCard({ p, className, eager }: { p: Product; class
     <article className={cn('group flex min-w-0 flex-col', className)}>
       <div className="tile aspect-square rounded-2xl">
         <Link href={`/product/${p.id}`} aria-label={nm(p.name)} className="absolute inset-0">
-          <Img src={p.img} alt={nm(p.name)} eager={eager} className={cn('transition-transform duration-700 ease-out group-hover:scale-[1.04]', out && 'opacity-60 grayscale-[35%]')} />
+          <Img src={p.img} alt={nm(p.name)} eager={eager} className={cn('transition-transform duration-700 ease-out group-hover:scale-[1.04]', out && 'opacity-55')} />
         </Link>
         <div className="pointer-events-none absolute inset-x-2.5 top-2.5 flex items-start justify-between">
           {pr.flash ? (
