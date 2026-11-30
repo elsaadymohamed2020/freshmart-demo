@@ -18,8 +18,9 @@ export function priceOf(p: Product, v: Variant, flash: FlashSale[], now = Date.n
   const f = flashFor(flash, p.id, now);
   if (f) {
     const price = Math.round(v.price * (1 - f.percent / 100));
-    const was = v.was && v.was > v.price ? v.was : v.price;
-    return { price, was, flash: f, off: Math.round((1 - price / was) * 100) };
+    const hasWas = !!v.was && v.was > v.price;
+    const was = hasWas ? v.was! : v.price;
+    return { price, was, flash: f, off: hasWas ? Math.round((1 - price / was) * 100) : f.percent };
   }
   if (v.was && v.was > v.price) return { price: v.price, was: v.was, off: Math.round((1 - v.price / v.was) * 100) };
   return { price: v.price };

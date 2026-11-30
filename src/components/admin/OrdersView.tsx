@@ -114,7 +114,8 @@ export default function OrdersView() {
   const cols: OrderStatus[] = ['new', 'preparing', 'out', 'delivered'];
   const byStatus = (s: OrderStatus) => {
     const l = list.filter((o) => o.status === s);
-    return s === 'new' || s === 'preparing' ? l.sort((a, b) => a.createdAt - b.createdAt) : l.sort((a, b) => b.createdAt - a.createdAt);
+    const fresh = (o: Order) => (store.newOrderIds.includes(o.id) ? 0 : 1);
+    return s === 'new' || s === 'preparing' ? l.sort((a, b) => fresh(a) - fresh(b) || a.createdAt - b.createdAt) : l.sort((a, b) => b.createdAt - a.createdAt);
   };
   const shown = (status === 'all' ? list : list.filter((o) => o.status === status)).sort((a, b) => b.createdAt - a.createdAt);
   const open3 = list.filter((o) => o.status === 'new' || o.status === 'preparing' || o.status === 'out').length;

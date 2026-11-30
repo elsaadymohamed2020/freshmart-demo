@@ -201,7 +201,7 @@ export default function TrackView({ id }: { id: string }) {
             {tx('طلب', 'Order')} <Iso>{o.id}</Iso> · <bdi className="num">{clock(o.createdAt)}</bdi>
           </span>
           <h1 className={cn('mt-1.5 font-display text-[clamp(1.6rem,3.2vw,2.3rem)] leading-tight', o.status === 'cancelled' ? 'text-alert' : 'text-ink')}>{headline}</h1>
-          {o.status !== 'cancelled' && o.status !== 'delivered' && (
+          {(o.status === 'new' || o.status === 'preparing') && (
             <p className="mt-1 text-small text-muted">
               {tx('الميعاد المتوقع', 'Expected')}{' '}
               <b className="font-semibold text-ink">
